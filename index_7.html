@@ -565,9 +565,12 @@
         const v = board[r*9+c];
         if(!v) continue;
         const b = Math.floor(r/3)*3 + Math.floor(c/3);
-        (rows[r][v] ||= []).push([r,c]);
-        (cols[c][v] ||= []).push([r,c]);
-        (boxes[b][v] ||= []).push([r,c]);
+        if(!rows[r][v]) rows[r][v] = [];
+        if(!cols[c][v]) cols[c][v] = [];
+        if(!boxes[b][v]) boxes[b][v] = [];
+        rows[r][v].push([r,c]);
+        cols[c][v].push([r,c]);
+        boxes[b][v].push([r,c]);
       }
     }
     [rows, cols, boxes].forEach(group => {
